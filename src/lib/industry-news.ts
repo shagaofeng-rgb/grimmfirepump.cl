@@ -1,5 +1,6 @@
 import { createHash, randomUUID } from "node:crypto";
 import { getDatabase } from "@/lib/database";
+import { industryEditions } from "./industryEditions";
 
 type Row = Record<string, unknown>;
 type NewsSite = { siteId: string; enabled: boolean; brandName: string; siteUrl: string; industry: string; industryScope: string; locale: string; publicationLanguage: string; timezone: string; listRoute: string; detailRoutePattern: string; rssRoute: string; sitemapRoute: string; candidateMaxAgeHours: number; fallbackCandidateMaxAgeDays: number; minScore: number; maxInternalProductLinks: number; defaultAuthorType: string; requireFrontendVerification: boolean };
@@ -27,8 +28,17 @@ async function releaseLock(key: string | null) { if (!key) return; const db = aw
 
 export async function getNewsSites() { const db = await getDatabase(); const result = await db.execute("SELECT * FROM industry_news_sites WHERE enabled=1 ORDER BY site_id"); return result.rows.map(rowToSite); }
 export async function getDefaultNewsSite() { return (await getNewsSites())[0] || null; }
-export async function getPublicNews(siteId: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC", args: [siteId] }); return result.rows; }
-export async function getPublicNewsArticle(siteId: string, slug: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL LIMIT 1", args: [siteId, slug] }); return result.rows[0] || null; }
+export async function getPublicNews(siteId: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC", args: [siteId] });
+  const editions = (await getDefaultNewsSite())?.siteId === siteId ? industryEditions : [];
+  const seen = new Set(result.rows.map(row => row.slug));
+  return result.rows.concat(editions.filter(row => row.status === "published" && !seen.has(row.slug)))
+    .sort((a,b) => Date.parse(String(b.published_at)) - Date.parse(String(a.published_at)));
+}
+export async function getPublicNewsArticle(siteId: string, slug: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL LIMIT 1", args: [siteId, slug] });
+  if (result.rows[0]) return result.rows[0];
+  if ((await getDefaultNewsSite())?.siteId !== siteId) return null;
+  return industryEditions.find(row => row.slug === slug && row.status === "published") ?? null;
+}
 
 export async function ingestNewsSite(site: NewsSite) {
   const db = await getDatabase(); const key = await acquireLock(site.siteId, "ingest"); if (!key) return { siteId: site.siteId, status: "locked" };
