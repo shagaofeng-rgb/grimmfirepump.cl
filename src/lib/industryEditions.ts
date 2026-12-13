@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "b997be72-eb80-5002-9101-dc86d7cd1ad7",
+    "slug": "curico-alcance-bomba-diesel-incendio",
+    "title": "Obras en Curicó y el alcance de una oferta de bomba diésel",
+    "status": "published",
+    "deck": "En una oferta de bomba diésel, conviene identificar qué documentos corresponden al conjunto completo y cuáles describen solo un componente.",
+    "source_name": "Ministerio de Obras Públicas de Chile",
+    "source_title": "Biministro Louis de Grange encabezo inicio de construcción de nuevo complejo policial de la PDI en Curicó",
+    "source_url": "https://www.mop.gob.cl/biministro-louis-de-grange-encabezo-inicio-de-construccion-de-nuevo-complejo-policial-de-la-pdi-en-curico/",
+    "source_published_at": "2026-12-04T12:00:00Z",
+    "source_author": null,
+    "published_at": "2026-12-13T10:15:00+08:00",
+    "updated_at": "2026-12-13T10:15:00+08:00",
+    "seo_title": "Obras en Curicó y el alcance de una oferta de bomba diésel",
+    "seo_description": "En una oferta de bomba diésel, conviene identificar qué documentos corresponden al conjunto completo y cuáles describen solo un componente.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/curico-alcance-bomba-diesel-incendio",
+    "content": "El 4 de diciembre, el Ministerio de Obras Públicas informó el inicio de la construcción de un nuevo complejo de la PDI en Curicó. La cartera describió un edificio de 6.456 metros cuadrados. El anuncio no detalla la selección de bombas contra incendio ni identifica a GRIMM PUMP como proveedor.\n\n## ¿Qué puede faltar en una carpeta de oferta?\nUn comprador recibe la ficha de un motor y una curva de bomba con el mismo número de cotización. Ambos documentos parecen completos. Sin embargo, si cada archivo corresponde a una revisión distinta, al equipo de proyecto le costará determinar qué combinación se está ofreciendo.\n\nEn GRIMM PUMP Chile sugerimos solicitar una portada que identifique el conjunto ofertado, su código, la revisión y los documentos que lo respaldan. Una columna adicional puede indicar quién emite cada archivo y en qué momento se entrega la versión definitiva.\n\n## ¿Cómo se compara una segunda propuesta?\nAl evaluar una bomba diésel contra incendio, pida que el proveedor distinga los antecedentes disponibles para la revisión de ingeniería de los registros que se emiten después de fabricar el equipo. Un informe de referencia de otro conjunto debe quedar identificado como tal.\n\nEntregue ambas carpetas al profesional responsable junto con los requisitos aprobados del proyecto. Si una oferta incluye documentación final y la otra la cotiza por separado, registre la diferencia antes de comparar precios. La superficie de un edificio por sí sola no permite determinar las prestaciones requeridas.",
+    "product_url": "/es/productos/bomba-diesel-incendio",
+    "product_name": "bomba diésel contra incendio",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "5afba3df-8cae-5d40-b19a-196b57538fc5",
     "slug": "chile-despega-compra-sistema-edj",
     "title": "Chile Despega y la compra de un sistema EDJ por etapas",
