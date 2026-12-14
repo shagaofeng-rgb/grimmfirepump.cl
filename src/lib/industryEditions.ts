@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "f3739cda-2c64-5cb5-8623-e44fdea56be6",
+    "slug": "sala-bombas-taller-electrica-jockey",
+    "title": "Bomba eléctrica y jockey en un taller industrial",
+    "status": "published",
+    "deck": "Para cotizar una sala de bombas en un taller, distinga la bomba principal de la jockey y deje visible quién aporta los tableros y el espacio de acceso.",
+    "source_name": "Ministerio de Obras Públicas de La Araucanía",
+    "source_title": "MOP inicia construcción de nuevo taller de maquinaria de Vialidad",
+    "source_url": "https://araucania.mop.gob.cl/mop-inicia-construccion-de-nuevo-taller-de-maquinaria-de-vialidad/",
+    "source_published_at": "2026-12-10T12:00:00Z",
+    "source_author": null,
+    "published_at": "2026-12-14T15:46:51+08:00",
+    "updated_at": "2026-12-14T15:46:51+08:00",
+    "seo_title": "Bomba eléctrica y jockey en un taller industrial",
+    "seo_description": "Para cotizar una sala de bombas en un taller, distinga la bomba principal de la jockey y deje visible quién aporta los tableros y el espacio de acceso.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/sala-bombas-taller-electrica-jockey",
+    "content": "El Ministerio de Obras Públicas de La Araucanía informó el inicio de las obras de reposición del Taller de Maquinaria de la Dirección de Vialidad. El anuncio abre una pregunta para otros proyectos industriales que están preparando sus bases de compra. ¿Qué incluye la oferta de la sala de bombas?\n\n## Dos equipos en una misma planta\nUn plano de arquitectura puede reservar un solo recinto para el sistema contra incendio. En la planilla de compras conviene identificar por separado la bomba principal eléctrica y la bomba jockey que mantiene la presión. Cada fila debe remitir a la revisión vigente del proyecto de especialidad.\n\nPiense en dos ofertas. Una incluye los tableros, mientras que la otra deja ese suministro al contratista eléctrico. La comparación cambia apenas se asigna un responsable a esa partida. Haga lo mismo con el transporte y la puesta en servicio.\n\n## Qué revisar antes de cerrar la compra\nEn GRIMM PUMP Chile proponemos acompañar la consulta por un conjunto eléctrico y jockey con una planta acotada. Marque las puertas, el recorrido de ingreso y el espacio previsto para acceder a cada equipo. Un recinto puede admitir ambos equipos en planta y dejar una puerta de tablero sin recorrido.\n\nSolicite al proyectista responsable que valide las condiciones hidráulicas, eléctricas y de acceso. Esta lectura comercial es independiente de la obra anunciada por el ministerio y no presupone que el taller haya elegido una configuración determinada.",
+    "product_url": "/es/productos/conjunto-electrico-jockey",
+    "product_name": "conjunto eléctrico y jockey",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "b997be72-eb80-5002-9101-dc86d7cd1ad7",
     "slug": "curico-alcance-bomba-diesel-incendio",
     "title": "Obras en Curicó y el alcance de una oferta de bomba diésel",
