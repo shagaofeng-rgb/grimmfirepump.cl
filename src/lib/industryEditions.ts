@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "413d26cb-179e-5188-a5d2-300615629a14",
+    "slug": "bomba-jockey-ampliacion-red-existente",
+    "title": "Qué pedir al ampliar una red con bomba jockey",
+    "status": "published",
+    "deck": "Para evaluar una bomba jockey durante una ampliación, entregue al proyectista los registros de la red existente y un plano que identifique los nuevos tramos.",
+    "source_name": "Reporte Minero",
+    "source_title": "ENEX ingresa proyecto de US$ 71,8 millones para ampliar almacenamiento de combustibles en Maipú",
+    "source_url": "https://www.reporteminero.cl/noticia/noticias/2026/12/enex-amplia-almacenamiento-combustibles-maipu-71-millones-seia",
+    "source_published_at": "2026-12-14T12:00:00Z",
+    "source_author": null,
+    "published_at": "2026-12-15T09:12:30+08:00",
+    "updated_at": "2026-12-15T09:12:30+08:00",
+    "seo_title": "Qué pedir al ampliar una red con bomba jockey",
+    "seo_description": "Para evaluar una bomba jockey durante una ampliación, entregue al proyectista los registros de la red existente y un plano que identifique los nuevos tramos.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/bomba-jockey-ampliacion-red-existente",
+    "content": "Reporte Minero informó que ENEX presentó una Declaración de Impacto Ambiental para ampliar el almacenamiento de combustibles de su planta en Maipú. La presentación describe una iniciativa en evaluación. La publicación no identifica una compra de equipos de GRIMM PUMP.\n\n## ¿Qué parte de la red ya está en servicio?\nEn una instalación que crece por sectores, el plano final puede mostrar conexiones que todavía no existen. Si un registro de presión corresponde a una etapa anterior, conviene indicar cuáles eran los límites de la red en esa fecha. Una fotografía del tablero por sí sola deja esa pregunta abierta.\n\nPor ejemplo, dos registros del mismo mes pueden corresponder a sectores distintos. Adjunte la fecha, el punto de lectura, las unidades y la versión del plano. Identifique por separado los períodos de pruebas y los de servicio habitual.\n\n## Qué necesita quien prepara la oferta\nEn GRIMM PUMP Chile sugerimos acompañar la consulta por una bomba jockey CDL con una ficha de la bomba principal y los requisitos de mantenimiento de presión definidos por el especialista. Señale qué elementos se conservan y cuáles se espera que aporte el proveedor.\n\nPida que el diseñador responsable revise los datos antes de seleccionar el equipo. Conservar una copia fechada de cada etapa permitirá distinguir un cambio de alcance de una diferencia entre las ofertas recibidas.",
+    "product_url": "/es/productos/bomba-jockey-cdl",
+    "product_name": "bomba jockey CDL",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "f3739cda-2c64-5cb5-8623-e44fdea56be6",
     "slug": "sala-bombas-taller-electrica-jockey",
     "title": "Bomba eléctrica y jockey en un taller industrial",
