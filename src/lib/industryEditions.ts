@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "4fe30923-2fa6-548a-8a21-6b010f1ea327",
+    "slug": "recepcion-bomba-electrica-jockey-numero-serie",
+    "title": "Cómo identificar la bomba principal y la jockey en la entrega",
+    "status": "published",
+    "deck": "Una foto de la placa de cada bomba ayuda a relacionar el equipo instalado con su ficha y su acta de pruebas cuando llega el primer pedido de repuestos.",
+    "source_name": "Ministerio de Obras Públicas de Chile",
+    "source_title": "MOP entrega al Minsal el nuevo Hospital del Salvador y el Instituto Nacional de Geriatría",
+    "source_url": "https://www.mop.gob.cl/mop-entrega-al-minsal-el-nuevo-hospital-del-salvador-y-el-instituto-nacional-de-geriatria/",
+    "source_published_at": "2026-12-15T12:00:00Z",
+    "source_author": null,
+    "published_at": "2026-12-16T09:53:01+08:00",
+    "updated_at": "2026-12-16T09:53:01+08:00",
+    "seo_title": "Cómo identificar la bomba principal y la jockey en la entrega",
+    "seo_description": "Una foto de la placa de cada bomba ayuda a relacionar el equipo instalado con su ficha y su acta de pruebas cuando llega el primer pedido de repuestos.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/recepcion-bomba-electrica-jockey-numero-serie",
+    "content": "El 15 de diciembre, el Ministerio de Obras Públicas entregó al Ministerio de Salud las nuevas instalaciones del Hospital del Salvador y del Instituto Nacional de Geriatría en Santiago. Según la ministra de Salud, aún faltaban pasos para iniciar la puesta en marcha, entre ellos la autorización sanitaria del Hospital del Salvador.\n\n## ¿A qué bomba corresponde la ficha?\nSupongamos que el contratista entrega una sola carpeta para las dos bombas. Meses después, la persona a cargo de comprar un repuesto encuentra dos fichas del mismo fabricante y una orden de trabajo que solo indica la sala.\n\nUna foto general ayuda a ubicar los equipos, aunque las placas suelen quedar ilegibles. Conviene guardar una segunda foto de cada placa con el mismo código que aparece en el inventario de la instalación.\n\n## Una fila por equipo\nAl recibir un conjunto eléctrico y jockey, en GRIMM PUMP Chile proponemos registrar por separado la bomba principal y la jockey. En cada fila anotaríamos el modelo, el número de serie y la referencia al acta de pruebas correspondiente.\n\nAntes de cerrar la carpeta, pidan a otra persona que ubique la ficha de la jockey usando solo la orden de trabajo. Si tiene que llamar a quien hizo la entrega, todavía falta un dato en el registro.",
+    "product_url": "/es/productos/conjunto-electrico-jockey",
+    "product_name": "conjunto eléctrico y jockey",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "413d26cb-179e-5188-a5d2-300615629a14",
     "slug": "bomba-jockey-ampliacion-red-existente",
     "title": "Qué pedir al ampliar una red con bomba jockey",
