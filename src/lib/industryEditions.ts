@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "256eb6a6-415e-5041-b209-76c2a973ffd0",
+    "slug": "consumo-bomba-principal-jockey-medidor",
+    "title": "¿Cuánta energía usó la bomba jockey si hay un solo medidor?",
+    "status": "published",
+    "deck": "Si el medidor reúne varios consumos, la cuenta mensual no permite atribuirle una cifra a la bomba jockey. Primero hay que revisar qué alimenta el tablero.",
+    "source_name": "Portal Innova",
+    "source_title": "Aeropuerto Santiago de Chile inaugura 3ª feria sustentable y premia a equipos destacados en iniciativas ambientales",
+    "source_url": "https://portalinnova.cl/aeropuerto-santiago-de-chile-inaugura-3a-feria-sustentable-y-premia-a-equipos-destacados-en-iniciativas-ambientales/",
+    "source_published_at": "2026-12-16",
+    "source_author": null,
+    "published_at": "2026-12-17T09:17:41+08:00",
+    "updated_at": "2026-12-17T09:17:41+08:00",
+    "seo_title": "¿Cuánta energía usó la bomba jockey si hay un solo medidor?",
+    "seo_description": "Si el medidor reúne varios consumos, la cuenta mensual no permite atribuirle una cifra a la bomba jockey. Primero hay que revisar qué alimenta el tablero.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/consumo-bomba-principal-jockey-medidor",
+    "content": "El 16 de diciembre, Portal Innova cubrió la tercera feria Aeropuerto Futuro en Santiago. La eficiencia energética fue uno de los temas que abordaron los equipos del aeropuerto.\n\n## ¿A qué corresponde la lectura?\nEn un edificio, la planilla de gastos puede tener una sola fila para la sala de bombas. Si el medidor también registra la ventilación y las luces, toda esa energía queda sumada en la misma fila.\n\nSupongamos que en noviembre el medidor registró 80 kWh más que en octubre. El registro de horas de la jockey, por sí solo, no explica esos 80 kWh de diferencia.\n\n## Cómo dejar constancia de lo que se midió\nAl revisar un conjunto eléctrico + jockey, en GRIMM PUMP Chile sugerimos identificar por separado la bomba principal eléctrica y la de mantenimiento de presión. Conviene anotar qué equipos cubre cada medidor y a qué período corresponden los registros.\n\nSi solo hay una lectura general, se puede informar el consumo de la sala y dejar pendiente el desglose por equipo. Así, quien revise el informe sabrá qué cifra se midió y cuál habría que estimar.",
+    "product_url": "/es/productos/conjunto-electrico-jockey",
+    "product_name": "conjunto eléctrico + jockey",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "4fe30923-2fa6-548a-8a21-6b010f1ea327",
     "slug": "recepcion-bomba-electrica-jockey-numero-serie",
     "title": "Cómo identificar la bomba principal y la jockey en la entrega",
