@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "3e599124-286e-5d5a-990e-e7c60540adfa",
+    "slug": "bomba-jockey-cdl-alcance-cuartel",
+    "title": "¿La bomba del carro y la bomba jockey van en la misma compra?",
+    "status": "published",
+    "deck": "En el presupuesto de un cuartel, una línea que solo dice «bomba» deja abierta una duda. ¿El equipo va montado en un carro o queda en el edificio?",
+    "source_name": "Diario Constitución",
+    "source_title": "Constitución recibe nuevo cuartel de Bomberos y ambulancia 4×4 para sectores rurales",
+    "source_url": "https://diarioconstitucion.cl/constitucion-recibe-nuevo-cuartel-de-bomberos-y-ambulancia-4x4-para-sectores-rurales/",
+    "source_published_at": "2026-12-18",
+    "source_author": null,
+    "published_at": "2026-12-20T12:37:04+08:00",
+    "updated_at": "2026-12-20T12:37:04+08:00",
+    "seo_title": "¿La bomba del carro y la bomba jockey van en la misma compra?",
+    "seo_description": "En el presupuesto de un cuartel, una línea que solo dice «bomba» deja abierta una duda. ¿El equipo va montado en un carro o queda en el edificio?",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/bomba-jockey-cdl-alcance-cuartel",
+    "content": "El 18 de diciembre, Diario Constitución informó sobre la inauguración del cuartel de la Sexta Compañía de Bomberos de Costa Blanca y la entrega de una ambulancia 4×4 para Carrizalillo. Son dos entregas para localidades distintas.\n\n## La ubicación cambia la consulta\nPensemos en un presupuesto que reúne las compras de un edificio y las de sus vehículos. Si dos proveedores reciben la misma solicitud de «bomba para Bomberos», uno puede cotizar un equipo para un carro y el otro una bomba fija.\n\nEn GRIMM PUMP Chile sugerimos anotar dónde queda instalado cada equipo y qué función cumple. También ayuda identificar el plano o la ficha del vehículo que respalda la solicitud.\n\n## Qué documento acompaña a una jockey\nCuando el proyecto considera una bomba jockey CDL para mantener la presión de una red fija, pedimos la referencia de esa red y las condiciones definidas por el proyectista. La ficha del carro corresponde a otra consulta.\n\nLa noticia describe el cuartel y la ambulancia. No detalla las bombas instaladas. El ejemplo sirve para revisar las solicitudes de compra antes de comparar precios.",
+    "product_url": "/es/productos/bomba-jockey-cdl",
+    "product_name": "bomba jockey CDL",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "256eb6a6-415e-5041-b209-76c2a973ffd0",
     "slug": "consumo-bomba-principal-jockey-medidor",
     "title": "¿Cuánta energía usó la bomba jockey si hay un solo medidor?",
