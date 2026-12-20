@@ -1,3 +1,4 @@
+import { refreshPublicContent } from "@/lib/refresh-public";
 import { randomUUID } from "node:crypto";
 import { hash } from "bcryptjs";
 import { z } from "zod";
@@ -77,6 +78,7 @@ export async function POST(request: Request, context: RouteContext<"/api/admin/[
     else if (resource === "forms") { const data = formSchema.parse(body); await db.execute({ sql: "INSERT INTO form_configurations (id,name,form_type,status,notification_email,created_at,updated_at) VALUES (?,?,?,?,?,?,?)", args: [id, data.name, data.formType, data.status, data.notificationEmail || null, now, now] }); }
     else if (resource === "settings") { const data = settingSchema.parse(body); for (const [key, value] of Object.entries(data.values)) await db.execute({ sql: "INSERT INTO system_settings (key,value,is_secret,updated_by,updated_at) VALUES (?,?,?,?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value,updated_by=excluded.updated_by,updated_at=excluded.updated_at", args: [key, value, 0, auth.session.userId, now] }); id = "settings"; }
     else return fail("该资源不支持新建操作。", 405);
+    refreshPublicContent(resource);
     await writeAudit({ action: "create", entityType: resource, entityId: id, actorId: auth.session.userId, details: { resource } }); return ok({ id }, 201);
   } catch (error) { if (error instanceof z.ZodError) return fail("提交数据校验失败。", 400, error.flatten().fieldErrors); return fail("保存失败，可能存在重复的 Slug、SKU 或邮箱。", 400); }
 }
@@ -96,6 +98,7 @@ export async function PATCH(request: Request, context: RouteContext<"/api/admin/
     else if (resource === "news") { const data = newsUpdateSchema.parse(body); await db.execute({ sql: "UPDATE news_articles SET category_id=COALESCE(?,category_id),status=COALESCE(?,status),is_featured=COALESCE(?,is_featured),updated_at=?,published_at=CASE WHEN ?='published' AND published_at IS NULL THEN ? ELSE published_at END WHERE id=? AND deleted_at IS NULL", args: [data.categoryId || null, data.status || null, data.isFeatured === undefined ? null : data.isFeatured ? 1 : 0, now, data.status || null, now, id] }); if (data.title || data.slug || data.excerpt !== undefined || data.content !== undefined) await db.execute({ sql: "UPDATE news_translations SET title=COALESCE(?,title),slug=COALESCE(?,slug),excerpt=COALESCE(?,excerpt),content=COALESCE(?,content),updated_at=? WHERE article_id=? AND locale='es'", args: [data.title || null, data.slug || null, data.excerpt || null, data.content || null, now, id] }); }
     else if (resource === "categories") { const data = categorySchema.partial().parse(body); if (data.parentId === id) return fail("分类不能设置自己为父级。"); await db.execute({ sql: "UPDATE product_categories SET name=COALESCE(?,name),slug=COALESCE(?,slug),parent_id=COALESCE(?,parent_id),description=COALESCE(?,description),sort_order=COALESCE(?,sort_order),is_enabled=COALESCE(?,is_enabled),show_in_nav=COALESCE(?,show_in_nav),updated_at=? WHERE id=? AND deleted_at IS NULL", args: [data.name || null, data.slug || null, data.parentId || null, data.description || null, data.sortOrder ?? null, data.enabled === undefined ? null : data.enabled ? 1 : 0, data.showInNav === undefined ? null : data.showInNav ? 1 : 0, now, id] }); }
     else return fail("该资源暂不支持修改操作。", 405);
+    refreshPublicContent(resource);
     await writeAudit({ action: "update", entityType: resource, entityId: id, actorId: auth.session.userId }); return ok({ id });
   } catch (error) { if (error instanceof z.ZodError) return fail("提交数据校验失败。", 400, error.flatten().fieldErrors); return fail("更新失败。", 400); }
 }
@@ -115,6 +118,7 @@ export async function DELETE(request: Request, context: RouteContext<"/api/admin
     else if (resource === "categories") await db.execute({ sql: "UPDATE product_categories SET deleted_at=?,updated_at=? WHERE id=?", args: [now, now, id] });
     else if (resource === "leads") await db.execute({ sql: "UPDATE leads SET deleted_at=?,updated_at=? WHERE id=?", args: [now, now, id] });
     else return fail("该资源不支持删除操作。", 405);
+    refreshPublicContent(resource);
     await writeAudit({ action: "soft_delete", entityType: resource, entityId: id, actorId: auth.session.userId }); return ok({ id });
   } catch { return fail("删除操作失败。", 500); }
 }

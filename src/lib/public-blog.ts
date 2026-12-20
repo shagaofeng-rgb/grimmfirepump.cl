@@ -1,4 +1,6 @@
-import { getDatabase } from "@/lib/database";
+import { cache } from "react";
+import { isCatalogPreview, previewBlog } from "./preview-content";
+import { getPublicReader } from "@/lib/database";
 
 export type PublicBlogPost = {
   id: string; slug: string; title: string; excerpt: string | null; content: string | null;
@@ -12,13 +14,15 @@ function rowToPost(row: Record<string, unknown>): PublicBlogPost {
 const publishedSql = "SELECT n.id,n.published_at,n.updated_at,n.cover_image_url,n.external_author_id,t.slug,t.title,t.excerpt,t.content,c.name AS category_name FROM news_articles n INNER JOIN news_translations t ON t.article_id=n.id AND t.locale='es' LEFT JOIN news_categories c ON c.id=n.category_id WHERE n.deleted_at IS NULL AND n.status='published' AND n.published_at IS NOT NULL";
 
 export async function getPublicBlogPosts() {
-  const db = await getDatabase();
+  if (isCatalogPreview()) return [previewBlog];
+  const db = await getPublicReader();
   const result = await db.execute(`${publishedSql} ORDER BY n.published_at DESC`);
   return result.rows.map(rowToPost);
 }
 
-export async function getPublicBlogPost(slug: string) {
-  const db = await getDatabase();
+export const getPublicBlogPost = cache(async function getPublicBlogPost(slug: string) {
+  if (isCatalogPreview()) return slug === previewBlog.slug ? previewBlog : null;
+  const db = await getPublicReader();
   const result = await db.execute({ sql: `${publishedSql} AND t.slug=?`, args: [slug] });
   return result.rows[0] ? rowToPost(result.rows[0]) : null;
-}
+});
