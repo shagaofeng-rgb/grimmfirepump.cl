@@ -1,7 +1,8 @@
 import { isCatalogPreview } from "./preview-content";
 import previewSite from "../../config/news-sites/grimmfirepump-cl.json";
 import { createHash, randomUUID } from "node:crypto";
-import { getDatabase } from "@/lib/database";
+import { refreshArticle } from "./refresh-public";
+import { getDatabase, getPublicReader } from "@/lib/database";
 import { industryEditions } from "./industryEditions";
 
 type Row = Record<string, unknown>;
@@ -31,20 +32,39 @@ async function releaseLock(key: string | null) { if (!key) return; const db = aw
 export async function getNewsSites() { const db = await getDatabase(); const result = await db.execute("SELECT * FROM industry_news_sites WHERE enabled=1 ORDER BY site_id"); return result.rows.map(rowToSite); }
 export async function getDefaultNewsSite() {
   if (isCatalogPreview()) return rowToSite({ ...previewSite, ...previewSite.news, enabled: 1 });
-  return (await getNewsSites())[0] || null;
+  const db = await getPublicReader();
+  const { rows } = await db.execute("SELECT * FROM industry_news_sites WHERE enabled=1 ORDER BY site_id LIMIT 1");
+  return rows[0] ? rowToSite(rows[0]) : null;
 }
 export async function getPublicNews(siteId: string) {
   if (isCatalogPreview()) return siteId === previewSite.site_id ? industryEditions.filter(row => row.status === "published") : [];
-  const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC", args: [siteId] });
+  const db = await getPublicReader();
+  // A draft or archived row must suppress the built-in edition of that slug.
+  const result = await db.execute({
+    sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC",
+    args: [siteId],
+  });
   const editions = (await getDefaultNewsSite())?.siteId === siteId ? industryEditions : [];
   const seen = new Set(result.rows.map(row => row.slug));
+  if (editions.length) {
+    const hidden = await db.execute({
+      sql: "SELECT slug FROM industry_news_articles WHERE site_id=? AND (status<>'published' OR published_at IS NULL OR archived_at IS NOT NULL)",
+      args: [siteId],
+    });
+    for (const row of hidden.rows) seen.add(row.slug);
+  }
   return result.rows.concat(editions.filter(row => row.status === "published" && !seen.has(row.slug)))
     .sort((a,b) => Date.parse(String(b.published_at)) - Date.parse(String(a.published_at)));
 }
 export async function getPublicNewsArticle(siteId: string, slug: string) {
   if (isCatalogPreview()) return (await getPublicNews(siteId)).find(row => row.slug === slug) ?? null;
-  const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL LIMIT 1", args: [siteId, slug] });
-  if (result.rows[0]) return result.rows[0];
+  const db = await getPublicReader();
+  const result = await db.execute({
+    sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? LIMIT 1",
+    args: [siteId, slug],
+  });
+  const row = result.rows[0];
+  if (row) return row.status === "published" && row.published_at != null && row.archived_at == null ? row : null;
   if ((await getDefaultNewsSite())?.siteId !== siteId) return null;
   return industryEditions.find(row => row.slug === slug && row.status === "published") ?? null;
 }
@@ -106,6 +126,7 @@ export async function publishNewsSite(site: NewsSite) {
     const themeRows = await db.execute({ sql: "SELECT * FROM industry_news_theme_windows WHERE site_id=? AND status='active' AND start_at<=? AND end_at>=? ORDER BY start_at DESC LIMIT 1", args: [site.siteId, started, started] }); const theme = themeRows.rows[0];
     const content = site.publicationLanguage === "es" ? composeSpanish(candidate, theme) : composeEnglish(candidate, theme); const articleId = randomUUID(); const slug = slugFrom(candidate.title, candidate.contentFingerprint); const canonical = `${site.siteUrl}${site.detailRoutePattern.replace("[slug]", slug)}`; const deck = candidate.summary.slice(0, 300) || `Actualización atribuida a ${candidate.sourceName}.`;
     await db.execute({ sql: "INSERT INTO industry_news_articles (id,site_id,candidate_id,status,slug,title,deck,content,source_name,source_url,source_published_at,source_author,image_rights_status,editorial_disclaimer,product_url,product_name,seo_title,seo_description,canonical_url,published_at,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?,?)", args: [articleId, site.siteId, candidate.id, "published", slug, candidate.title, deck, content, candidate.sourceName, candidate.sourceUrl, candidate.sourcePublishedAt, candidate.sourceAuthor, "no_external_image_used", "Síntesis editorial independiente; los hechos originales pertenecen a la fuente enlazada.", theme ? asString(theme.product_url) : null, theme ? asString(theme.product_name) : null, candidate.title, deck, canonical, started, started, started] });
+    refreshArticle("noticias", slug);
     await db.execute({ sql: "UPDATE industry_news_candidates SET status='used',used_by_article_id=?,reserved_cycle_key=?,updated_at=? WHERE id=? AND status='candidate'", args: [articleId, runKey, iso(), candidate.id] });
     const article = { id: articleId, slug, title: candidate.title }; const checks = await verifyPublished(site, article); const passed = checks.every((check) => check.ok);
     await db.execute({ sql: "UPDATE industry_news_publication_runs SET status=?,candidate_id=?,article_id=?,finished_at=?,updated_at=?,error_code=?,error_message=? WHERE site_id=? AND cycle_key=?", args: [passed ? "published_success" : "retry_pending", candidate.id, articleId, iso(), iso(), passed ? null : "frontend_verification_failed", passed ? null : JSON.stringify(checks), site.siteId, runKey] });

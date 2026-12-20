@@ -45,6 +45,13 @@ function getClient() {
   return client;
 }
 
+// Public builds must never run schema bootstrap, seed users or backfill leads.
+// A missing production database or table fails the build, leaving the last
+// working deployment in place. Local development can still bootstrap SQLite.
+export async function getPublicReader(): Promise<Pick<DatabaseClient, "execute">> {
+  return process.env.VERCEL || process.env.DATABASE_URL ? getClient() : getDatabase();
+}
+
 async function ensureColumn(db: DatabaseClient, statement: string) {
   try { await db.execute(statement); } catch { /* The local database may already contain this additive column. */ }
 }

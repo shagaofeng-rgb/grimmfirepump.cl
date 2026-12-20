@@ -1,3 +1,4 @@
+import { refreshArticle } from "@/lib/refresh-public";
 import { createHash, randomUUID, timingSafeEqual } from "node:crypto";
 import { NextResponse } from "next/server";
 import { z } from "zod";
@@ -63,8 +64,10 @@ export async function POST(request: Request) {
     const categoryId = existingCategory.rows[0]?.id ? String(existingCategory.rows[0].id) : randomUUID();
     if (!existingCategory.rows[0]) await db.execute({ sql: "INSERT INTO news_categories (id,name,slug,sort_order,is_enabled,created_at,updated_at) VALUES (?,?,?,?,?,?,?)", args: [categoryId, input.class_id === "blog" ? "Blog" : `Blog · ${input.class_id}`, categorySlug, 0, 1, now, now] });
     const articleId = randomUUID();
+    const slug = slugFrom(input.title, fingerprint);
     await db.execute({ sql: "INSERT INTO news_articles (id,category_id,status,is_featured,sort_order,published_at,external_fingerprint,external_author_id,cover_image_url,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?)", args: [articleId, categoryId, "published", 0, 0, now, fingerprint, input.author_id || null, input.image_url || null, now, now] });
-    await db.execute({ sql: "INSERT INTO news_translations (id,article_id,locale,title,slug,excerpt,content,seo_title,seo_description,canonical_url,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", args: [randomUUID(), articleId, "es", input.title, slugFrom(input.title, fingerprint), excerptFrom(input.content), input.content, input.title, excerptFrom(input.content), null, now, now] });
+    await db.execute({ sql: "INSERT INTO news_translations (id,article_id,locale,title,slug,excerpt,content,seo_title,seo_description,canonical_url,created_at,updated_at) VALUES (?,?,?,?,?,?,?,?,?,?,?,?)", args: [randomUUID(), articleId, "es", input.title, slug, excerptFrom(input.content), input.content, input.title, excerptFrom(input.content), null, now, now] });
+    refreshArticle("blog", slug);
     await writeAudit({ action: "webhook_article_published", entityType: "blog", entityId: articleId, details: { classId: input.class_id, authorProvided: Boolean(input.author_id), imageProvided: Boolean(input.image_url), fingerprint: fingerprint.slice(0, 12) } });
     return response(1, "发布成功");
   } catch (error) {

@@ -1,5 +1,6 @@
+import { cache } from "react";
 import { isCatalogPreview, previewBlog } from "./preview-content";
-import { getDatabase } from "@/lib/database";
+import { getPublicReader } from "@/lib/database";
 
 export type PublicBlogPost = {
   id: string; slug: string; title: string; excerpt: string | null; content: string | null;
@@ -14,14 +15,14 @@ const publishedSql = "SELECT n.id,n.published_at,n.updated_at,n.cover_image_url,
 
 export async function getPublicBlogPosts() {
   if (isCatalogPreview()) return [previewBlog];
-  const db = await getDatabase();
+  const db = await getPublicReader();
   const result = await db.execute(`${publishedSql} ORDER BY n.published_at DESC`);
   return result.rows.map(rowToPost);
 }
 
-export async function getPublicBlogPost(slug: string) {
+export const getPublicBlogPost = cache(async function getPublicBlogPost(slug: string) {
   if (isCatalogPreview()) return slug === previewBlog.slug ? previewBlog : null;
-  const db = await getDatabase();
+  const db = await getPublicReader();
   const result = await db.execute({ sql: `${publishedSql} AND t.slug=?`, args: [slug] });
   return result.rows[0] ? rowToPost(result.rows[0]) : null;
-}
+});
