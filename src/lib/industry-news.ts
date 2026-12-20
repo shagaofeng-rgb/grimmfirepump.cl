@@ -1,3 +1,5 @@
+import { isCatalogPreview } from "./preview-content";
+import previewSite from "../../config/news-sites/grimmfirepump-cl.json";
 import { createHash, randomUUID } from "node:crypto";
 import { getDatabase } from "@/lib/database";
 import { industryEditions } from "./industryEditions";
@@ -27,14 +29,21 @@ async function acquireLock(siteId: string, type: string, ttlMinutes = 20) { cons
 async function releaseLock(key: string | null) { if (!key) return; const db = await getDatabase(); await db.execute({ sql: "DELETE FROM industry_news_locks WHERE lock_key=?", args: [key] }); }
 
 export async function getNewsSites() { const db = await getDatabase(); const result = await db.execute("SELECT * FROM industry_news_sites WHERE enabled=1 ORDER BY site_id"); return result.rows.map(rowToSite); }
-export async function getDefaultNewsSite() { return (await getNewsSites())[0] || null; }
-export async function getPublicNews(siteId: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC", args: [siteId] });
+export async function getDefaultNewsSite() {
+  if (isCatalogPreview()) return rowToSite({ ...previewSite, ...previewSite.news, enabled: 1 });
+  return (await getNewsSites())[0] || null;
+}
+export async function getPublicNews(siteId: string) {
+  if (isCatalogPreview()) return siteId === previewSite.site_id ? industryEditions.filter(row => row.status === "published") : [];
+  const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL ORDER BY published_at DESC", args: [siteId] });
   const editions = (await getDefaultNewsSite())?.siteId === siteId ? industryEditions : [];
   const seen = new Set(result.rows.map(row => row.slug));
   return result.rows.concat(editions.filter(row => row.status === "published" && !seen.has(row.slug)))
     .sort((a,b) => Date.parse(String(b.published_at)) - Date.parse(String(a.published_at)));
 }
-export async function getPublicNewsArticle(siteId: string, slug: string) { const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL LIMIT 1", args: [siteId, slug] });
+export async function getPublicNewsArticle(siteId: string, slug: string) {
+  if (isCatalogPreview()) return (await getPublicNews(siteId)).find(row => row.slug === slug) ?? null;
+  const db = await getDatabase(); const result = await db.execute({ sql: "SELECT * FROM industry_news_articles WHERE site_id=? AND slug=? AND status='published' AND published_at IS NOT NULL AND archived_at IS NULL LIMIT 1", args: [siteId, slug] });
   if (result.rows[0]) return result.rows[0];
   if ((await getDefaultNewsSite())?.siteId !== siteId) return null;
   return industryEditions.find(row => row.slug === slug && row.status === "published") ?? null;
