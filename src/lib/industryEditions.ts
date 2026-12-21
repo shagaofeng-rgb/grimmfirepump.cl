@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "6ad7078d-4fef-5885-a15d-e7c6237888da",
+    "slug": "estanque-flexible-caudal-bomba-incendio",
+    "title": "¿Qué falta para elegir una bomba si ya se conoce el volumen del estanque?",
+    "status": "published",
+    "deck": "La capacidad del estanque indica cuánto cabe. Para cotizar una bomba también hace falta saber cuánta agua debe entregar por minuto y a qué presión.",
+    "source_name": "Buenos Días Curacaví",
+    "source_title": "Delegado Presidencial Provincial de Melipilla hace entrega de acumuladores de agua a los cinco municipios de la provincia para fortalecer el combate de incendios forestales",
+    "source_url": "https://www.buenosdiascuracavi.cl/index.php/en/pages/delegado-presidencial-provincial-de-melipilla-hace-entrega-de-acumuladores-de-agua-a-los-cinco-municipios-de-la-provincia-para-fortalecer-el-combate-de-incendios-forestales",
+    "source_published_at": "2026-12-18",
+    "source_author": null,
+    "published_at": "2026-12-21T09:27:26+08:00",
+    "updated_at": "2026-12-21T09:27:26+08:00",
+    "seo_title": "¿Qué falta para elegir una bomba si ya se conoce el volumen del estanque?",
+    "seo_description": "La capacidad del estanque indica cuánto cabe. Para cotizar una bomba también hace falta saber cuánta agua debe entregar por minuto y a qué presión.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/estanque-flexible-caudal-bomba-incendio",
+    "content": "Buenos Días Curacaví informó el 18 de diciembre sobre la entrega de acumuladores de agua para las cinco comunas de la provincia de Melipilla. La nota indica una capacidad de 22.000 litros por estanque flexible.\n\n## Dos usos para la misma reserva\nPensemos en una consulta donde solo aparece el volumen nominal. Un proveedor entiende que el equipo servirá para llenar otro depósito. Otro interpreta que debe alimentar directamente una red fija.\n\nPara comparar las ofertas, aclararíamos primero el destino del agua. En el plano conviene identificar también el punto desde el cual se va a tomar.\n\n## Lo que necesita el proveedor\nSi el proyectista está evaluando una bomba diésel contra incendio para una instalación fija, le pediríamos el caudal y la presión de diseño, el volumen utilizable y las condiciones previstas en la aspiración.\n\nLa noticia no especifica las bombas de los municipios. Tampoco permite deducir cuánto tiempo operaría una instalación determinada con esa reserva. Esa duración depende del consumo previsto y del agua que realmente se pueda extraer.",
+    "product_url": "/es/productos/bomba-diesel-incendio",
+    "product_name": "bomba diésel contra incendio",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "3e599124-286e-5d5a-990e-e7c60540adfa",
     "slug": "bomba-jockey-cdl-alcance-cuartel",
     "title": "¿La bomba del carro y la bomba jockey van en la misma compra?",
