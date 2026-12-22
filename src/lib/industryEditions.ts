@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "b2d30909-3ecb-5ba6-b310-711734c5556e",
+    "slug": "punto-llenado-camion-aljibe-senales-bomba",
+    "title": "¿Quién confirma el fin de la carga de un camión aljibe?",
+    "status": "published",
+    "deck": "Si la bomba está en un recinto y el camión se carga en otro, conviene aclarar cómo recibe la sala de bombas el aviso de término.",
+    "source_name": "Radio Magallanes",
+    "source_title": "Conaf refuerza brigada forestal de Puerto Williams con nuevo camión aljibe de 2 mil litros",
+    "source_url": "https://radiomagallanes.cl/conaf-refuerza-brigada-forestal-de-puerto-williams-con-nuevo-camion-aljibe-de-2-mil-litros/",
+    "source_published_at": "2026-12-18",
+    "source_author": null,
+    "published_at": "2026-12-22T09:16:35+08:00",
+    "updated_at": "2026-12-22T09:16:35+08:00",
+    "seo_title": "¿Quién confirma el fin de la carga de un camión aljibe?",
+    "seo_description": "Si la bomba está en un recinto y el camión se carga en otro, conviene aclarar cómo recibe la sala de bombas el aviso de término.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/punto-llenado-camion-aljibe-senales-bomba",
+    "content": "El 18 de diciembre, Radio Magallanes informó que la brigada forestal Lenga-12 de Conaf, en Puerto Williams, incorporó un camión aljibe de 2.000 litros para la temporada 2026-2027.\n\n## Lo que ocurre cuando cambia el vehículo\nPensemos en un punto fijo que abastece a varios camiones. Uno llega vacío y otro vuelve con parte del agua. Aunque tengan la misma capacidad, el volumen que recibirán en esa visita será distinto.\n\nEn las bases de la licitación buscaríamos quién solicita la carga y quién avisa que terminó. También preguntaríamos qué señal ve la persona que está junto al vehículo.\n\n## Una consulta para el proveedor del tablero\nPara evaluar un equipo de control automático BDK, enviaríamos un croquis del punto de llenado y la lista de señales disponibles en la instalación fija. El proyectista debe definir la secuencia de operación y las protecciones que correspondan.\n\nAntes de comparar precios, pidamos a cada oferente que identifique qué señales incluye su suministro y cuáles dependen de terceros. La noticia de Puerto Williams no describe un tablero ni el sistema de llenado del cuartel.",
+    "product_url": "/es/productos/equipo-control-bdk",
+    "product_name": "equipo de control automático BDK",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "6ad7078d-4fef-5885-a15d-e7c6237888da",
     "slug": "estanque-flexible-caudal-bomba-incendio",
     "title": "¿Qué falta para elegir una bomba si ya se conoce el volumen del estanque?",
