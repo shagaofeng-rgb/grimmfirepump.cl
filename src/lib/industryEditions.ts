@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "73d03174-f177-50e7-bccb-c81b4d210366",
+    "slug": "centro-distribucion-cotizacion-edj-hitos",
+    "title": "¿Cuándo cotizar un sistema EDJ para una bodega?",
+    "status": "published",
+    "deck": "Pida un precio preliminar mientras se define la sala de bombas. Para la oferta de suministro, confirme los datos con el proyectista.",
+    "source_name": "Retail Al Día",
+    "source_title": "PriceSmart alista centro de distribución en Chile antes de su debut",
+    "source_url": "https://supermercadoaldia.cl/noticias/pricesmart-alista-centro-de-distribucion-en-chile-antes-de-su-debut",
+    "source_published_at": "2026-12-21",
+    "source_author": null,
+    "published_at": "2026-12-26T09:14:25+08:00",
+    "updated_at": "2026-12-26T09:14:25+08:00",
+    "seo_title": "¿Cuándo cotizar un sistema EDJ para una bodega?",
+    "seo_description": "Pida un precio preliminar mientras se define la sala de bombas. Para la oferta de suministro, confirme los datos con el proyectista.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/centro-distribucion-cotizacion-edj-hitos",
+    "content": "El 21 de diciembre, Retail Al Día informó, a partir de una publicación de Diario Financiero, que PriceSmart considera prioritario abrir un centro de distribución en Chile durante su año fiscal 2027. Ese período termina en agosto de 2027.\n\n## Una fecha comercial y otra de obra\nLa apertura prevista de una bodega sirve para ordenar el calendario comercial. Para programar la entrega de los equipos, en cambio, el proveedor necesita saber cuándo la obra podrá recibirlos.\n\nSupongamos que la sala estará disponible en junio y la bodega abrirá en agosto. Cotizar el despacho para agosto dejaría fuera del calendario el tiempo previsto para el montaje y las pruebas. Son fechas de ejemplo.\n\n## Qué pedir en cada etapa\nPara presupuestar un sistema contra incendio EDJ, identifique los datos preliminares de caudal, presión, abastecimiento de agua y energía disponible. Deje anotados los supuestos que todavía debe revisar el proyectista.\n\nAl pedir la oferta de suministro, adjunte el plano aprobado con su número de revisión y la fecha en que se podrá ingresar a la sala. Así el proveedor puede confirmar qué cambió respecto del primer precio.",
+    "product_url": "/es/productos/sistema-incendio-edj",
+    "product_name": "sistema contra incendio EDJ",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "b2d30909-3ecb-5ba6-b310-711734c5556e",
     "slug": "punto-llenado-camion-aljibe-senales-bomba",
     "title": "¿Quién confirma el fin de la carga de un camión aljibe?",
