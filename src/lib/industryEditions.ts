@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "a892536b-3756-5c7b-a586-fde08703b5be",
+    "slug": "cuartel-bomberos-alcance-cotizacion-edj",
+    "title": "¿Qué parte del cuartel cubre la cotización de bombas?",
+    "status": "published",
+    "deck": "Una solicitud que dice «bombas para el cuartel» deja una duda. ¿Se trata del abastecimiento de los carros o de la protección del edificio?",
+    "source_name": "El Tipógrafo",
+    "source_title": "Ratificados los $2.500 millones para nuevo cuartel de Bomberos de Las Cabras",
+    "source_url": "https://eltipografo.cl/2026/12/ratificados-los-2-500-millones-para-nuevo-cuartel-de-bomberos-de-las-cabras",
+    "source_published_at": "2026-12-25",
+    "source_author": null,
+    "published_at": "2026-12-27T09:27:20+08:00",
+    "updated_at": "2026-12-27T09:27:20+08:00",
+    "seo_title": "¿Qué parte del cuartel cubre la cotización de bombas?",
+    "seo_description": "Una solicitud que dice «bombas para el cuartel» deja una duda. ¿Se trata del abastecimiento de los carros o de la protección del edificio?",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/cuartel-bomberos-alcance-cotizacion-edj",
+    "content": "El 25 de diciembre, El Tipógrafo informó que el Consejo Regional de O’Higgins aprobó $2.509 millones para construir el cuartel de la Tercera Compañía de Bomberos de Las Cabras, en El Manzano. La nota detalla la inversión en la obra, sin identificar una compra de bombas.\n\n## Dos consultas que llegan a la misma casilla\nEn una licitación de este tipo, el plano de la cochera puede mostrar un punto de carga para los carros. En otra lámina, el proyectista puede haber definido una red fija para el edificio. Cada consulta necesita su propia referencia.\n\nPida el número de plano y la partida del presupuesto que se va a cotizar. Si la respuesta se refiere a la red del edificio, solicite la memoria de cálculo y las especificaciones de esa red.\n\n## Quién incluye el tablero\nSi el proyecto contempla un sistema contra incendio EDJ, nuestra oferta debe indicar qué tableros incluye y dónde termina el suministro. El contratista eléctrico puede haber considerado esos mismos equipos en su propuesta.\n\nAntes de sumar ambas ofertas, marque los tableros en la misma revisión del plano y asigne cada uno a un proveedor. Así queda a la vista cualquier partida que se haya cobrado dos veces o que siga sin precio.",
+    "product_url": "/es/productos/sistema-incendio-edj",
+    "product_name": "sistema contra incendio EDJ",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "73d03174-f177-50e7-bccb-c81b4d210366",
     "slug": "centro-distribucion-cotizacion-edj-hitos",
     "title": "¿Cuándo cotizar un sistema EDJ para una bodega?",
