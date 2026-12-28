@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "ca8db455-9d20-5c59-bae9-34982906116c",
+    "slug": "bomba-eje-largo-nivel-minimo-estanque",
+    "title": "Qué nivel del estanque usar para cotizar una bomba de eje largo",
+    "status": "published",
+    "deck": "El plano dice cuántos metros cúbicos caben en el estanque. Para revisar una bomba vertical también necesitamos saber dónde queda el agua cuando el nivel baja.",
+    "source_name": "Cooperativa.cl",
+    "source_title": "Bomberos combate con dificultades incendio que afecta a campamento en Antofagasta - Cooperativa.cl",
+    "source_url": "https://www.cooperativa.cl/noticias/pais/region-de-antofagasta/bomberos-combate-con-dificultades-incendio-que-afecta-a-campamento-en/2026-12-25/134900.html",
+    "source_published_at": "2026-12-25",
+    "source_author": null,
+    "published_at": "2026-12-28T09:22:59+08:00",
+    "updated_at": "2026-12-28T09:22:59+08:00",
+    "seo_title": "Qué nivel del estanque usar para cotizar una bomba de eje largo",
+    "seo_description": "El plano dice cuántos metros cúbicos caben en el estanque. Para revisar una bomba vertical también necesitamos saber dónde queda el agua cuando el nivel baja.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/bomba-eje-largo-nivel-minimo-estanque",
+    "content": "El 25 de diciembre, Cooperativa informó que Bomberos tuvo dificultades de acceso y falta de agua durante un incendio en un campamento de Antofagasta. La nota no identifica una falla de equipos. En un proyecto industrial con red fija, la disponibilidad de agua se revisa desde el diseño de la captación.\n\n## Lo que no se ve en la planta\nDos estanques pueden almacenar el mismo volumen y tener profundidades distintas. Pídale al proyectista un corte con la cota de apoyo de la bomba, el fondo y el nivel mínimo de operación previsto.\n\nSi el proyecto contempla una toma vertical y accionamiento eléctrico, en GRIMM PUMP podemos evaluar una bomba contra incendio de eje largo eléctrica. La posición de la toma respecto del agua disponible influye en la configuración. Una oferta basada solo en el volumen deja ese punto sin resolver.\n\n## Antes de comparar precios\nConfirme con el especialista el caudal y la presión de diseño, la disponibilidad de energía y las condiciones de la fuente. Si todavía falta definir el abastecimiento, deje esa partida pendiente.\n\nPara cotizar, indíquenos la revisión del plano y las cotas del corte. Pida que la oferta identifique la configuración vertical considerada y los datos que quedan por confirmar.",
+    "product_url": "/es/productos/bomba-incendio-eje-largo",
+    "product_name": "bomba contra incendio de eje largo eléctrica",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "a892536b-3756-5c7b-a586-fde08703b5be",
     "slug": "cuartel-bomberos-alcance-cotizacion-edj",
     "title": "Qué incluye una cotización EDJ para la red fija de un cuartel",
