@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "46aaa4a9-c30f-59f2-b649-c33ab8e67b76",
+    "slug": "bomba-jockey-presion-red-publica",
+    "title": "¿La bomba jockey resuelve una baja de presión en la calle?",
+    "status": "published",
+    "deck": "Antes de cotizar otra bomba, ubique el manómetro en el plano. Una lectura en el arranque de agua potable y otra en el colector de la red contra incendio pueden contar historias distintas.",
+    "source_name": "Nueva Atacama vía Tierramarillano",
+    "source_title": "Nueva Atacama sobre el uso indebido de grifos: “Afecta la calidad del servicio y pone en riesgo la seguridad de las familias”. – Tierramarillano",
+    "source_url": "https://tierramarillano.cl/2026/12/28/nueva-atacama-sobre-el-uso-indebido-de-grifos-afecta-la-calidad-del-servicio-y-pone-en-riesgo-la-seguridad-de-las-familias/",
+    "source_published_at": "2026-12-28",
+    "source_author": null,
+    "published_at": "2026-12-29T10:47:12+08:00",
+    "updated_at": "2026-12-29T10:47:12+08:00",
+    "seo_title": "¿La bomba jockey resuelve una baja de presión en la calle?",
+    "seo_description": "Antes de cotizar otra bomba, ubique el manómetro en el plano. Una lectura en el arranque de agua potable y otra en el colector de la red contra incendio pueden contar historias distintas.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/bomba-jockey-presion-red-publica",
+    "content": "El 28 de diciembre, Tierramarillano publicó un llamado de Nueva Atacama por la apertura indebida de grifos. La sanitaria advirtió que esa práctica puede bajar la presión en la red pública. Si el administrador de una bodega recibe un aviso así, conviene precisar dónde se registró la baja.\n\n## Qué presión se quiere mantener\nLa bomba jockey CDL es una unidad multietapa que podemos evaluar para mantener la presión de la red fija en coordinación con la bomba principal. Para esa revisión nos interesa la presión del sistema interior cuando no hay demanda de incendio.\n\nSi el único antecedente es una baja de presión en la calle, todavía falta revisar el abastecimiento del recinto. Ese dato por sí solo no justifica comprar una jockey de mayor tamaño.\n\n## Dos lecturas tomadas a la misma hora\nPida al proyectista que identifique los puntos de medición y anote la hora, el estado de las bombas y las presiones disponibles. Si existe un estanque, indique también el nivel registrado en ese momento.\n\nPara consultar por la CDL, envíenos el esquema de alimentación y los valores de mantención definidos por el proyectista. Así podemos revisar la configuración junto con la bomba principal.",
+    "product_url": "/es/productos/bomba-jockey-contra-incendio",
+    "product_name": "bomba jockey CDL",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "ca8db455-9d20-5c59-bae9-34982906116c",
     "slug": "bomba-eje-largo-nivel-minimo-estanque",
     "title": "Qué nivel del estanque usar para cotizar una bomba de eje largo",
