@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "3b333677-b9b3-50ee-994f-eb1baf15cd80",
+    "slug": "bomba-isw-estanque-elevado-cota",
+    "title": "Qué altura usar para cotizar una bomba ISW para un estanque elevado",
+    "status": "published",
+    "deck": "Un pozo de 50 metros y un estanque a 20 metros de altura aparecen en el mismo proyecto. ¿Corresponde pedir una bomba de 70 metros de altura manométrica?",
+    "source_name": "Radio Ancoa",
+    "source_title": "Inauguran sistema de Agua Potable Rural en Callejón Montonera, Villa Alegre, con inversión de $285 millones",
+    "source_url": "https://www.radioancoa.cl/categoria/local/inauguran-sistema-agua-potable-rural-callejon-montonera-villa-alegre-inversion-285-millones",
+    "source_published_at": "2026-12-29",
+    "source_author": null,
+    "published_at": "2026-12-30T10:34:23+08:00",
+    "updated_at": "2026-12-30T10:34:23+08:00",
+    "seo_title": "Qué altura usar para cotizar una bomba ISW para un estanque elevado",
+    "seo_description": "Un pozo de 50 metros y un estanque a 20 metros de altura aparecen en el mismo proyecto. ¿Corresponde pedir una bomba de 70 metros de altura manométrica?",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/bomba-isw-estanque-elevado-cota",
+    "content": "El 29 de diciembre, Radio Ancoa informó de la inauguración del APR Callejón Montonera, en Villa Alegre. La obra incluye un pozo de 50 m, tratamiento de agua y un estanque elevado de 10 m³ a 20 m de altura, con 16 arranques domiciliarios.\n\n## Dónde empieza la impulsión\nCon esos datos todavía no se puede sumar 50 más 20. La profundidad del pozo no indica a qué nivel queda el agua mientras se bombea. Tampoco sabemos si una sola bomba cubre todo el recorrido.\n\nSi el agua tratada llega primero a un estanque a nivel de terreno, podemos evaluar una bomba centrífuga horizontal ISW para el tramo que va desde ahí hasta el estanque elevado. La extracción desde el pozo requiere una revisión aparte.\n\n## Las dos cotas que conviene anotar\nPara ese tramo, marque el nivel mínimo del agua en el estanque de origen y la cota de entrega. Anote el diámetro y el largo de la tubería, con sus válvulas y codos, para estimar las pérdidas al caudal solicitado.\n\nAl cotizar, indíquenos además cuántos metros cúbicos necesita reponer y en cuánto tiempo. Con el esquema de impulsión podemos revisar el punto de trabajo de la ISW y los requisitos para el servicio de agua potable.",
+    "product_url": "/es/productos/bomba-centrifuga-horizontal-isw",
+    "product_name": "bomba centrífuga horizontal ISW",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "46aaa4a9-c30f-59f2-b649-c33ab8e67b76",
     "slug": "bomba-jockey-presion-red-publica",
     "title": "¿La bomba jockey resuelve una baja de presión en la calle?",
