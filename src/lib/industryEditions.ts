@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "e17b6f2c-61d5-5f57-8c48-7f080276c867",
+    "slug": "riego-movil-primera-hectarea-marchigue",
+    "title": "¿Conviene mover la bomba entre dos sectores de riego en Marchigüe?",
+    "status": "published",
+    "deck": "Si los dos cuarteles se riegan desde el mismo tranque, ¿para qué mover la bomba cada vez que cambia el turno?",
+    "source_name": "INDAP",
+    "source_title": "Concurso Primera Hectárea 2027: Riego en Marchigüe",
+    "source_url": "https://www.indap.gob.cl/concursos/todos-los-concursos/concurso-primera-hectarea-2027-riego-en-marchigue",
+    "source_published_at": "2026-12-28",
+    "source_author": null,
+    "published_at": "2026-12-31T09:19:38+08:00",
+    "updated_at": "2026-12-31T09:19:38+08:00",
+    "seo_title": "¿Conviene mover la bomba entre dos sectores de riego en Marchigüe?",
+    "seo_description": "Si los dos cuarteles se riegan desde el mismo tranque, ¿para qué mover la bomba cada vez que cambia el turno?",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/riego-movil-primera-hectarea-marchigue",
+    "content": "El 28 de diciembre de 2026 se abrió la postulación al concurso Primera Hectárea 2027 de INDAP en Marchigüe, Región de O’Higgins. El llamado considera, entre otras inversiones, riego por goteo y aspersión. El 15 de febrero de 2027 figura como fecha de cierre.\n\n## Qué significa Primera Hectárea\nPara este concurso, el nombre se refiere a usuarios que no han tenido proyectos del Programa de Riego y Drenaje Intrapredial de INDAP durante los últimos diez años. El nombre del programa no indica el caudal que necesita el predio.\n\nCon una captación común, cotizaríamos primero el tendido hacia el sector más alejado. Si cada cuartel tiene su propia toma y los turnos no se topan, vale la pena evaluar un remolque de bomba de riego diésel. Su ventaja en ese caso es poder cambiar de punto de captación.\n\n## Cuánto tiempo queda para regar\nSupongamos que hay que entregar 60 m³ en un turno de tres horas. Con las tres horas disponibles bastan 20 m³/h en promedio. Si el traslado y la conexión ocupan media hora del turno, se necesitan 24 m³/h durante las dos horas y media restantes, sin considerar pérdidas de agua.\n\nPara cotizar, indícanos el volumen por sector, los desniveles, la presión que pide el sistema y el acceso a cada toma. Revisa con INDAP si el equipo propuesto se puede incluir en tu proyecto antes de contar con el incentivo.",
+    "product_url": "/es/productos/remolque-bomba-riego-diesel",
+    "product_name": "remolque de bomba de riego diésel",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "3b333677-b9b3-50ee-994f-eb1baf15cd80",
     "slug": "bomba-isw-estanque-elevado-cota",
     "title": "Qué altura usar para cotizar una bomba ISW para un estanque elevado",
