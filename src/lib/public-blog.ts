@@ -1,4 +1,4 @@
-import { getDatabase } from "@/lib/database";
+import { getDatabase, isReadOnlyCatalogPreview } from "@/lib/database";
 
 export type PublicBlogPost = {
   id: string; slug: string; title: string; excerpt: string | null; content: string | null;
@@ -12,12 +12,14 @@ function rowToPost(row: Record<string, unknown>): PublicBlogPost {
 const publishedSql = "SELECT n.id,n.published_at,n.updated_at,n.cover_image_url,n.external_author_id,t.slug,t.title,t.excerpt,t.content,c.name AS category_name FROM news_articles n INNER JOIN news_translations t ON t.article_id=n.id AND t.locale='es' LEFT JOIN news_categories c ON c.id=n.category_id WHERE n.deleted_at IS NULL AND n.status='published' AND n.published_at IS NOT NULL";
 
 export async function getPublicBlogPosts() {
+  if (isReadOnlyCatalogPreview()) return [];
   const db = await getDatabase();
   const result = await db.execute(`${publishedSql} ORDER BY n.published_at DESC`);
   return result.rows.map(rowToPost);
 }
 
 export async function getPublicBlogPost(slug: string) {
+  if (isReadOnlyCatalogPreview()) return null;
   const db = await getDatabase();
   const result = await db.execute({ sql: `${publishedSql} AND t.slug=?`, args: [slug] });
   return result.rows[0] ? rowToPost(result.rows[0]) : null;

@@ -30,6 +30,11 @@ class NeonDatabaseClient implements DatabaseClient {
   }
 }
 
+// Never substitute static data for a production error or for an admin request.
+export function isReadOnlyCatalogPreview() {
+  return process.env.VERCEL_ENV === "preview" && !process.env.DATABASE_URL;
+}
+
 let client: DatabaseClient | undefined;
 let initialized = false;
 

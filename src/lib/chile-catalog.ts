@@ -1,6 +1,7 @@
-import { getDatabase } from "@/lib/database";
+import { getDatabase, isReadOnlyCatalogPreview } from "@/lib/database";
 import { chileProducts, type ChileProduct } from "@/lib/chile-content";
 import { connection } from "next/server";
+import { cache } from "react";
 
 type CatalogRow = {
   slug: string;
@@ -30,7 +31,8 @@ function readSpecifications(value: string | null, fallback: ChileProduct["verifi
  * remains only as a presentation/selection template for fields that the current
  * admin model does not yet expose (FAQ, application checklist and relations).
  */
-export async function getChileCatalog(): Promise<ChileCatalogProduct[]> {
+export const getChileCatalog = cache(async function getChileCatalog(): Promise<ChileCatalogProduct[]> {
+  if (isReadOnlyCatalogPreview()) return chileProducts;
   // The catalogue must reflect administrative changes on the next request.
   // In Next.js 16, `connection()` explicitly prevents this database read from
   // being captured in a prerendered shell or a route-level cache.
@@ -74,4 +76,4 @@ export async function getChileCatalog(): Promise<ChileCatalogProduct[]> {
       lastModified: row.updated_at || row.published_at || undefined,
     };
   });
-}
+});
