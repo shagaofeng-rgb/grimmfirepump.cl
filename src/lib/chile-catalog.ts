@@ -1,6 +1,5 @@
-import { getDatabase, isReadOnlyCatalogPreview } from "@/lib/database";
+import { getCatalogReader, isReadOnlyCatalogPreview } from "@/lib/database";
 import { chileProducts, type ChileProduct } from "@/lib/chile-content";
-import { connection } from "next/server";
 import { cache } from "react";
 
 type CatalogRow = {
@@ -33,11 +32,9 @@ function readSpecifications(value: string | null, fallback: ChileProduct["verifi
  */
 export const getChileCatalog = cache(async function getChileCatalog(): Promise<ChileCatalogProduct[]> {
   if (isReadOnlyCatalogPreview()) return chileProducts;
-  // The catalogue must reflect administrative changes on the next request.
-  // In Next.js 16, `connection()` explicitly prevents this database read from
-  // being captured in a prerendered shell or a route-level cache.
-  await connection();
-  const db = await getDatabase();
+  // Admin writes invalidate the directory and every product, including
+  // links to a renamed or unpublished product on other detail pages.
+  const db = await getCatalogReader();
   const result = await db.execute({
     sql: "SELECT t.slug,t.name,t.short_description,t.seo_title,p.technical_specs,p.updated_at,p.published_at FROM products p JOIN product_translations t ON t.product_id=p.id AND t.locale='es' WHERE p.deleted_at IS NULL AND p.status='published' AND p.sku LIKE ? ORDER BY p.sort_order,p.created_at",
     args: ["chile:%"],
