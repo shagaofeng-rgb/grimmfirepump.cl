@@ -50,6 +50,12 @@ function getClient() {
   return client;
 }
 
+// Build and regenerate from published data without running migrations,
+// creating accounts, seeding demo content or touching lead records.
+export async function getCatalogReader(): Promise<Pick<DatabaseClient, "execute">> {
+  return process.env.VERCEL || process.env.DATABASE_URL ? getClient() : getDatabase();
+}
+
 async function ensureColumn(db: DatabaseClient, statement: string) {
   try { await db.execute(statement); } catch { /* The local database may already contain this additive column. */ }
 }

@@ -3,7 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { siteConfig, type Locale } from "@/lib/site-config";
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
 
 export function generateStaticParams() {
   return [{ locale: "en" }, { locale: "pt" }];

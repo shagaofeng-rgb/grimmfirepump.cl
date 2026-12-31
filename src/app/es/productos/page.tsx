@@ -11,7 +11,8 @@ export const metadata: Metadata = {
   openGraph: { images: ["/assets/grimm-fire-pump-hero.png"] },
 };
 
-export const dynamic = "force-dynamic";
+export const dynamic = "force-static";
+export const revalidate = 3600;
 
 export default async function ProductsIndex() {
   const products = await getChileCatalog();
