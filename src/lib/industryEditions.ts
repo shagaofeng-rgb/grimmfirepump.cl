@@ -1,5 +1,26 @@
 export const industryEditions: Record<string, unknown>[] = [
   {
+    "id": "f36320fd-c466-51b2-927c-d9f4dec0e9c0",
+    "slug": "mantencion-planta-elevadora-recambio-pozo",
+    "title": "¿Conviene reparar la planta elevadora o cotizar una estación nueva?",
+    "status": "published",
+    "deck": "Si la falla está en una bomba y el pozo sigue sirviendo, pida primero el costo de la reparación. Hay otras razones para revisar la estación completa.",
+    "source_name": "GanalaFácil, ficha de la Municipalidad de Viña del Mar",
+    "source_title": "Servicio de mantención preventiva y correctiva de plantas elevadoras · 2424-115-LE26",
+    "source_url": "https://ganalafacil.cl/licitacion/2424-115-LE26/servicio-de-mantencion-preventiva-y-correctiva-de-plantas-elevadoras",
+    "source_published_at": "2026-12-09",
+    "source_author": null,
+    "published_at": "2027-01-02T10:02:40+08:00",
+    "updated_at": "2027-01-02T10:02:40+08:00",
+    "seo_title": "¿Conviene reparar la planta elevadora o cotizar una estación nueva?",
+    "seo_description": "Si la falla está en una bomba y el pozo sigue sirviendo, pida primero el costo de la reparación. Hay otras razones para revisar la estación completa.",
+    "canonical_url": "https://grimmfirepump.cl/es/noticias/mantencion-planta-elevadora-recambio-pozo",
+    "content": "La Municipalidad de Viña del Mar publicó el 9 de diciembre de 2026 la licitación 2424-115-LE26 para mantención preventiva y correctiva de plantas elevadoras. Según la ficha de GanalaFácil, el servicio corresponde a aguas servidas en dependencias municipales y el plazo para ofertar venció el 21 de diciembre.\n\n## ¿Sigue sirviendo el pozo?\nEn una visita a terreno pediríamos el historial de fallas y las cotas de entrada y descarga. Si el problema se limita a una bomba, vale la pena cotizar su reparación o recambio con la conexión existente. Así el mandante puede comparar ofertas por el mismo trabajo.\n\nLa decisión cambia si aumenta el caudal de llegada y el pozo ya no permite instalar el equipo necesario. Ahí revisaríamos una estación de bombeo prefabricada FRP. Para ver si cabe, necesitamos la profundidad útil y el espacio disponible para conectar la impulsión.\n\n## La obra civil también entra en la cuenta\nEn un recinto municipal puede haber espacio para la estación y muy poco para excavar o retirar el equipo existente. Conviene separar esos costos del suministro y dejar claro quién se hace cargo de cada partida.\n\nPara revisar una alternativa FRP, indíquenos la comuna, el caudal de entrada, las cotas, el diámetro de la impulsión y qué parte de la instalación quiere conservar.",
+    "product_url": "/es/productos/estacion-bombeo-prefabricada-frp",
+    "product_name": "estación de bombeo prefabricada FRP",
+    "editorial_disclaimer": "Comentario independiente de GRIMM PUMP Chile. La imagen es una ilustración digital."
+  },
+  {
     "id": "e17b6f2c-61d5-5f57-8c48-7f080276c867",
     "slug": "riego-movil-primera-hectarea-marchigue",
     "title": "¿Conviene mover la bomba entre dos sectores de riego en Marchigüe?",
